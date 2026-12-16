@@ -1,5 +1,9 @@
 # OrangePi Deployment (as built)
 
+> **Moved 2026-12-16:** the server now runs on the Debian VM on the M720q,
+> `daniel@192.168.18.243:/srv/dota2bot-ml`. The text below describes the original
+> Orange Pi setup; the LAN addresses are updated.
+
 Always-on ML server on the Orange Pi 4 Pro (`192.168.18.200`, aarch64, Ubuntu
 Jammy, Docker), publicly reachable at `https://dota.sunarjodaniel.xyz`.
 Deployed and verified 2026-07-11.
@@ -11,7 +15,7 @@ friends' Dota clients ──https──> Cloudflare edge (TLS, DDoS shield)
                                      │ existing cloudflared tunnel (outbound-only)
                                      ▼
                         OrangePi: cloudflared ──> localhost:5544 dota2bot-ml
-your Dota client     ──http──> 192.168.18.200:5544 (LAN direct, lower latency)
+your Dota client     ──http──> 192.168.18.243:5544 (LAN direct, lower latency)
 ```
 
 The Pi already ran a cloudflared tunnel (systemd service,
@@ -44,7 +48,7 @@ Friends (in their `Customize/general.lua`):
 Customize.ML.Server = 'https://dota.sunarjodaniel.xyz'
 Customize.ML.Api_Key = '<the key you give them>'
 ```
-Locally keep `http://192.168.18.200:5544` (skips the WAN round trip).
+Locally keep `http://192.168.18.243:5544` (skips the WAN round trip).
 
 ## Known risk to verify in-game
 

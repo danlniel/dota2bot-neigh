@@ -313,7 +313,7 @@ Customize.ML = {
 
     -- Plain-http LAN address of the same server. The director switches to it
     -- after 3 failed calls to Server (and back again if this one fails too).
-    Server_Fallback = 'http://192.168.18.200:5544',
+    Server_Fallback = 'http://192.168.18.243:5544',
 
     -- Optional API key, must match the server's ML_API_KEY. Empty = no auth.
     Api_Key = '',

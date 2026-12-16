@@ -4,7 +4,7 @@
 
 `dota2bot-neigh` is a fork of OpenHyperAI. Work on branch `neigh/init-code`.
 Bot difficulty comes from **decision quality** (`Customize.FightIQ` / `ItemIQ` /
-`FarmIQ` / `LaneIQ` / `DraftIQ`), not FretBots stat boosts. An Orange Pi server
+`FarmIQ` / `LaneIQ` / `DraftIQ`), not FretBots stat boosts. A home server
 steers difficulty adaptively. **[docs/FORK_KNOWLEDGE.md](docs/FORK_KNOWLEDGE.md)**
 has the systems map, hard constraints, server and deploy details, and how to test.
 
