@@ -121,20 +121,20 @@ Menace list: `J.tRightclickMenace` in `jmz_func.lua`.
 
 ---
 
-## 4. ML / director server (Orange Pi)
+## 4. ML / director server (Debian VM on the M720q)
 
-- Container `dota2bot-ml` on `orangepi@192.168.18.200` (passwordless SSH works
-  from the Mac). Files are in `/home/orangepi/dota2bot-ml/` and data in `data/`.
-  The API key lives only in the Pi's `.env`.
-- Public URL: `https://dota.sunarjodaniel.xyz`, via the Pi's existing
+- Container `dota2bot-ml` on `daniel@192.168.18.243` (passwordless SSH works
+  from the Mac). Files are in `/srv/dota2bot-ml/` and data in `data/`.
+  The API key lives only in the server's `.env`.
+- Public URL: `https://dota.sunarjodaniel.xyz`, via that VM's
   cloudflared tunnel. Add ingress rules there; never create new tunnels.
-  LAN URL: `http://192.168.18.200:5544`.
+  LAN URL: `http://192.168.18.243:5544`.
 - Endpoints: `GET /health`, `GET /report`, `GET /report/history`,
   `POST /director` (FretBots), `POST /policy` (unused, bots VM can't call it).
 - **Health check:**
   ```bash
   curl -s https://dota.sunarjodaniel.xyz/health
-  ssh orangepi@192.168.18.200 'docker ps --filter name=dota2bot-ml; ls -la /home/orangepi/dota2bot-ml/data'
+  ssh daniel@192.168.18.243 'docker ps --filter name=dota2bot-ml; ls -la /srv/dota2bot-ml/data'
   ```
   A new `session-YYYYMMDD.jsonl` appears for every day a game called the
   director (before 2026-10-30 the name was fixed at container start, so
@@ -144,8 +144,8 @@ Menace list: `J.tRightclickMenace` in `jmz_func.lua`.
 - `docker logs dota2bot-ml` shows `[director] <client> new game seen`,
   every difficulty change with its reason, and `[auth] rejected … no key /
   wrong key`. A game whose deploy is missing the key now leaves a trace.
-- **Updating the server:** `scp ml/server.py orangepi@192.168.18.200:/home/orangepi/dota2bot-ml/`
-  then `ssh orangepi@192.168.18.200 'cd /home/orangepi/dota2bot-ml && docker compose up -d --build'`.
+- **Updating the server:** `scp ml/server.py daniel@192.168.18.243:/srv/dota2bot-ml/`
+  then `ssh daniel@192.168.18.243 'cd /srv/dota2bot-ml && docker compose up -d --build'`.
   The image copies `server.py` at build time, so a restart alone isn't enough.
 - Model is still `heuristic`. There isn't enough game data to train one.
   Details are in `ml/README.md` and `ml/DEPLOYMENT.md`.
@@ -165,7 +165,7 @@ Menace list: `J.tRightclickMenace` in `jmz_func.lua`.
   - The repo's `Api_Key` stays `''`. Never commit the key, and never edit
     `general.lua` in the Windows clone: a dirty file breaks
     `git pull --ff-only`, and the script then deploys stale files.
-  - To get the key: `ssh orangepi@192.168.18.200 'grep ML_API_KEY /home/orangepi/dota2bot-ml/.env'`.
+  - To get the key: `ssh daniel@192.168.18.243 'grep ML_API_KEY /srv/dota2bot-ml/.env'`.
   - A `vscripts\game\Customize\general.lua` override replaces the whole
     config, key included. The script warns when it finds one.
   - The first deploy after a script change has to run twice. PowerShell runs
